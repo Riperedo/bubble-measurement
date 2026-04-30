@@ -21,7 +21,9 @@ de baja iluminación.
 - **Python ≥ 3.12** (se recomienda la última versión estable)
 - **pip** (gestor de paquetes de Python, incluido con Python)
 
-### Instalación de Python en macOS
+### Instalación de Python
+
+#### macOS
 
 **Opción A — Homebrew (recomendada):**
 ```bash
@@ -35,9 +37,25 @@ brew install python
 **Opción B — Instalador oficial:**
 1. Descargar desde [python.org/downloads](https://www.python.org/downloads/)
 2. Ejecutar el instalador `.pkg`
-3. Verificar la instalación:
+3. Verificar: `python3 --version`
+
+#### Linux (Ubuntu/Debian)
+
 ```bash
-python3 --version
+sudo apt update
+sudo apt install python3 python3-pip python3-venv
+```
+
+Verificar: `python3 --version`
+
+#### Windows
+
+1. Descargar desde [python.org/downloads](https://www.python.org/downloads/)
+2. Ejecutar el instalador `.exe`
+3. **Importante:** Marcar la casilla **"Add Python to PATH"** durante la instalación
+4. Verificar abriendo PowerShell o CMD:
+```
+python --version
 ```
 
 ---
@@ -61,22 +79,29 @@ Manuel/
 
 ### 2. Crear entorno virtual
 
-Abrir la Terminal y navegar a la carpeta del proyecto:
+Abrir la Terminal (o PowerShell en Windows) y navegar a la carpeta del proyecto:
 
 ```bash
 cd /ruta/al/proyecto/Manuel
 
 # Crear entorno virtual
 python3 -m venv venv
-
-# Activar el entorno virtual
-source venv/bin/activate
 ```
 
+**Activar el entorno virtual:**
+
+| Sistema | Comando |
+|---------|--------|
+| **macOS / Linux** | `source venv/bin/activate` |
+| **Windows (PowerShell)** | `venv\Scripts\Activate.ps1` |
+| **Windows (CMD)** | `venv\Scripts\activate.bat` |
+
 > **Nota:** Cada vez que abras una nueva Terminal para usar BubbleCV,
-> debes activar el entorno virtual con `source venv/bin/activate`.
-> Sabrás que está activo cuando veas `(venv)` al inicio de la línea
-> de comandos.
+> debes activar el entorno virtual. Sabrás que está activo cuando veas
+> `(venv)` al inicio de la línea de comandos.
+>
+> En Windows, si PowerShell bloquea la ejecución de scripts, ejecuta
+> primero: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
 ### 3. Instalar dependencias
 
